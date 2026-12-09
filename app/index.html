@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#082D6B">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23082D6B%22/%3E%3Cg%20transform%3D%22translate%2817.5%2013%29%20scale%28.9%29%22%3E%3Cpath%20d%3D%22M7%205%20L35%2024%20L7%2043%22%20stroke%3D%22%23FF7A00%22%20stroke-width%3D%2210%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20fill%3D%22none%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,600;0,700;1,700;1,800&display=swap">
+<!-- Preguntas de ejemplo; no son de ningún examen oficial. -->
+<title>Escuela de Vuelo Demo · Campus de práctica · Demo</title>
+<style>/* ===== Sistema visual Prendivo · tema claro (guía Active Progress v0.4, 9-dic-2026) =====
+   --pri: color principal de la escuela (botones con texto blanco, nombre); --acc: color de acción (solo formas: racha, medallas, celebraciones);
+   --tec: Tecnología #1666FF (acentos y enlaces). El naranja nunca se usa para texto. */
+:root{
+  --bg:#F5F7FA;--s1:#FFFFFF;--s2:#E8F1FF;--line:#CAD7E9;--tx:#082D6B;--tx2:#4A5B78;
+  --pri:#082D6B;--pri-d:#041A40;--acc:#FF7A00;--tec:#1666FF;--tec-tx:#0F55D9;--ok:#1B7F45;--ok-tx:#14703B;--ko:#C42D22;--ko-tx:#B42318;
+  --r1:12px;--r2:16px;--r3:24px;--sp2:8px;--sp3:12px;--sp4:16px;--sp5:24px;
+  --fu:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--ft:Montserrat,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;--f:var(--fu);
+  --t-xs:13px;--t-s:15px;--t-m:16px;--t-l:20px;--t-xl:26px;--t-xxl:44px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--tx);font:400 var(--t-m)/1.5 var(--f);-webkit-font-smoothing:antialiased;min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:calc(16px + env(safe-area-inset-top)) 16px calc(96px + env(safe-area-inset-bottom))}
+.hide{display:none!important}
+h1{font:600 var(--t-xl)/1.2 var(--ft);margin:4px 0 6px;color:var(--pri);letter-spacing:-.01em} h2{font:600 var(--t-l)/1.25 var(--ft);margin:0 0 10px;color:var(--pri)}
+.sub{color:var(--tx2);font-size:var(--t-s);margin-bottom:var(--sp3)}
+.card{background:var(--s1);border-radius:var(--r2);padding:var(--sp4);margin-bottom:var(--sp3);border:1px solid #DCE5F2;box-shadow:0 1px 2px rgba(8,45,107,.05)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:var(--r2);font:800 var(--t-m) var(--f);cursor:pointer;transition:transform .12s var(--ease);margin-top:var(--sp3);color:var(--tx);text-align:center}
+.btn:active{transform:scale(.97)} .btn:disabled{opacity:.45}
+.btn-1{background:var(--pri);color:#fff;box-shadow:0 4px 0 var(--pri-d)}
+.btn-1:active{box-shadow:0 1px 0 var(--pri-d);transform:translateY(3px)}
+.btn-2{background:var(--s2);color:var(--pri)}
+.btn.col{flex-direction:column;gap:2px}
+.btn small{display:block;font-weight:600;font-size:var(--t-xs);opacity:.85}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid2 .btn{min-height:88px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--s2);border-radius:999px;padding:6px 12px;font:700 var(--t-s) var(--f);color:var(--tx);border:0}
+.chip .i{width:20px;height:20px;display:inline-flex}
+.chip.on{background:var(--pri);color:#fff}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .chip{flex:1;justify-content:center;min-height:48px;border-radius:var(--r1)}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:var(--sp3)}
+.top .hi{font:600 22px var(--ft);color:var(--pri);margin-right:auto}
+.guide{display:flex;gap:10px;align-items:flex-start;background:var(--s2);border-radius:var(--r1);padding:10px 12px;font-size:var(--t-s);line-height:1.4;margin-bottom:var(--sp3)}
+.guide b{color:var(--tec-tx)} .guide .gx{margin-left:auto;background:none;border:0;color:var(--tx2);font:600 var(--t-xs) var(--f);white-space:nowrap;padding:2px 0 2px 8px;cursor:pointer}
+.bar{height:10px;background:var(--s2);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--tec);border-radius:999px;transition:width .5s var(--ease)}
+.ring{flex:0 0 76px;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--tec) var(--p),var(--s2) 0);border:0;cursor:pointer;padding:0}
+.ring span{width:60px;height:60px;border-radius:50%;background:var(--s1);display:grid;place-items:center;font:800 16px var(--f);color:var(--tx)}
+.goal{display:flex;gap:16px;align-items:center}
+.goal .t{font:600 var(--t-l) var(--ft);color:var(--pri)} .goal .s{color:var(--tx2);font-size:var(--t-s);margin-top:2px}
+.note{color:var(--tec-tx);font-size:var(--t-s);margin:0 0 var(--sp3)}
+label{display:block;font-size:var(--t-xs);color:var(--tx2);margin:var(--sp3) 0 6px;font-weight:600}
+select,input{width:100%;font:500 var(--t-m) var(--f);padding:14px;border-radius:var(--r1);border:1px solid var(--line);background:#fff;color:var(--tx)}
+/* pestañas */
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-top:1px solid var(--line);padding:8px 0 calc(10px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{display:flex;flex-direction:column;align-items:center;gap:2px;font:700 12px var(--f);color:var(--tx2);background:none;border:0;cursor:pointer}
+.tabs b{font-size:22px;filter:grayscale(.6)} .tabs .on{color:var(--pri)} .tabs .on b{filter:none}
+/* pregunta */
+#quiz{max-width:720px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;padding-top:env(safe-area-inset-top)}
+.qtop{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.qtop .x{background:none;border:0;color:var(--tx2);font:600 24px var(--f);cursor:pointer;padding:4px}
+.qtop .bar{flex:1} .qtop .n{font:700 var(--t-s) var(--f);color:var(--tx2)}
+.qimgw{position:relative;background:#fff}
+.qimg{width:100%;display:block}
+.zoomb{position:absolute;right:10px;bottom:10px;background:rgba(11,20,36,.88);color:#fff;border:0;border-radius:999px;padding:8px 12px;font:700 13px var(--f);cursor:pointer}
+.qmid{flex:1;padding:12px 16px 0}
+.qbot{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 18px);padding:18px 16px calc(16px + env(safe-area-inset-bottom))}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.opt{min-height:64px;border-radius:var(--r2);border:2px solid var(--line);background:var(--s1);color:var(--tx);font:800 26px var(--f);box-shadow:0 4px 0 var(--line);cursor:pointer}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.ok{background:var(--ok);border-color:var(--ok);color:#fff} .opt.ok::after{content:" ✓";font-size:20px}
+.opt.ko{background:var(--ko);border-color:var(--ko);color:#fff;animation:shake .3s} .opt.ko::after{content:" ✕";font-size:18px}
+.opt.dim{opacity:.45}
+.sheet{margin:14px -16px calc(-16px - env(safe-area-inset-bottom));border-radius:var(--r3) var(--r3) 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));animation:up .28s var(--ease)}
+.sheet.ok{background:#E3F4EA;border-top:3px solid var(--ok)} .sheet.ko{background:#FDECEA;border-top:3px solid var(--ko)}
+.sheet .t{font:700 var(--t-l) var(--ft)} .sheet.ok .t{color:var(--ok-tx)} .sheet.ko .t{color:var(--ko-tx)}
+.sheet .s{font-size:var(--t-s);margin-top:4px;color:var(--tx)}
+.sheet .btn{margin-top:12px}
+.plus{display:inline-block;color:var(--tec-tx);animation:float .8s var(--ease)}
+/* celebración */
+.cele{position:relative;min-height:calc(100vh - 40px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;overflow:hidden}
+.cele .k{font:700 var(--t-s) var(--f);color:var(--tx2)} .cele .ttl{font:600 var(--t-xl) var(--ft);color:var(--pri)}
+.cele .big{font:700 var(--t-xxl) var(--ft);color:var(--pri)} .cele .ic{width:120px;height:120px;animation:pop .5s var(--ease) both}
+.sello{border:4px solid var(--ok);color:var(--ok-tx);border-radius:12px;padding:10px 18px;font:900 28px var(--f);letter-spacing:.06em;animation:sello .6s var(--ease) both .2s}
+.unl{width:100%;text-align:left;display:flex;gap:12px;align-items:center}
+.conf{position:absolute;inset:0;pointer-events:none}
+.conf i{position:absolute;top:-14px;width:9px;height:13px;animation:conf 1.8s var(--ease) both}
+/* resultado */
+.res{text-align:center} .res .big{font:700 64px var(--ft);color:var(--pri);line-height:1;margin:8px 0}
+.cmp{font-weight:700;margin-top:6px}
+.win{display:flex;gap:12px;align-items:center;background:var(--s1);border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--r2);padding:12px 14px;margin-top:10px;text-align:left;animation:pop .4s var(--ease) both}
+.win .ic{flex:0 0 44px;width:44px;height:44px} .win b{color:var(--tec-tx)}
+.lvl{display:flex;align-items:center;gap:14px}
+.lvl .ic{flex:0 0 56px;width:56px;height:56px} .lvl .nm{font:600 var(--t-l) var(--ft);color:var(--pri)} .lvl .xp{font-size:var(--t-xs);color:var(--tx2);margin:2px 0 8px}
+/* progreso */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+.stats b{display:block;font:700 22px var(--ft);color:var(--pri)} .stats span{font-size:12px;color:var(--tx2)}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.bd{background:var(--bg);border:1px solid var(--line);border-radius:var(--r1);padding:10px 6px;text-align:center;font-size:12px;color:var(--tx2)}
+.bd .ic{width:48px;height:48px;margin:0 auto 6px} .bd b{display:block;color:var(--tx);font-size:13px}
+.bd.on{border:2px solid var(--acc);background:#fff}
+.tp{margin-bottom:10px;font-size:14px}.tp .l{display:flex;justify-content:space-between;margin-bottom:4px}
+.sess{display:flex;justify-content:space-between;font-size:14px;padding:9px 0;border-bottom:1px solid var(--line)}
+/* ruta */
+.legs{position:relative}.legs:before{content:'';position:absolute;left:23px;top:24px;bottom:24px;width:3px;background:var(--line)}
+.leg{display:flex;align-items:center;gap:12px;padding:8px 0;position:relative}
+.leg .ic{flex:0 0 48px;width:48px;height:48px;z-index:1;background:var(--s1);border-radius:50%}
+.leg .nm{font:700 var(--t-s) var(--f)} .leg .pr{font-size:12px;color:var(--tx2);margin-top:2px}
+.leg button{margin-left:auto;padding:10px 14px;border-radius:var(--r1);border:0;font:800 14px var(--f);background:var(--s2);color:var(--pri);cursor:pointer}
+.leg.cur button{background:var(--pri);color:#fff}
+.leg.lock{opacity:.5}
+details.next{margin-top:6px} details.next summary{cursor:pointer;color:var(--tx2);font:700 var(--t-s) var(--f);padding:10px 0}
+/* intro / acceso */
+.step{display:flex;gap:12px;align-items:flex-start;font-size:16px;line-height:1.5}
+.step .n{flex:0 0 36px;height:36px;border-radius:50%;background:var(--pri);color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center}
+.dots{text-align:center;margin:6px 0}.dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line);margin:0 4px}.dots i.on{background:var(--pri)}
+.err{color:var(--ko-tx);font-weight:700;margin-top:8px;min-height:22px}
+.info{background:var(--s2);color:var(--tx);border-radius:var(--r1);padding:12px;font-size:var(--t-s);margin-bottom:var(--sp3)}
+.aviso{background:#FFF1E3;border-left:4px solid var(--acc);color:var(--tx);border-radius:var(--r2);padding:14px;margin-bottom:var(--sp3);font-size:var(--t-s)}
+.aviso .btn{margin-top:10px}
+#zoom{position:fixed;inset:0;background:#000;display:none;z-index:9;overflow:auto}
+#zoom img{width:200%;max-width:none;display:block}
+#zc{position:fixed;top:calc(10px + env(safe-area-inset-top));right:10px;z-index:10;padding:10px 14px;border-radius:20px;border:0;font:700 16px var(--f);background:var(--pri);color:#fff}
+.empty{color:var(--tx2);font-size:var(--t-s);text-align:center;padding:10px 0}
+@keyframes up{from{transform:translateY(100%)}to{transform:none}}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+@keyframes float{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.06)}100%{transform:scale(1);opacity:1}}
+@keyframes sello{0%{transform:scale(2.2) rotate(-14deg);opacity:0}60%{transform:scale(.95) rotate(-8deg);opacity:1}100%{transform:scale(1) rotate(-8deg)}}
+@keyframes conf{to{transform:translateY(110vh) rotate(540deg);opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.i svg,.ic svg{width:100%;height:100%;display:block}
+
+/* ===== Demo escuelas: preguntas de texto y marca ===== */
+.schoolbar{display:flex;align-items:center;gap:8px;margin:0 0 var(--sp4);padding-bottom:var(--sp3);border-bottom:1px solid #DCE5F2}
+.pitch{background:var(--pri);color:#fff;border-radius:var(--r2);padding:12px 14px;margin:0 0 var(--sp4);font:600 var(--t-s)/1.4 var(--ft)}
+.pitch small{display:block;font:500 12px/1.4 var(--fu);color:#D6E4FF;margin-top:4px}
+.demo-tag{display:inline-block;margin-left:auto;background:var(--s2);color:var(--tec-tx);border-radius:6px;padding:1px 7px;font-weight:800;font-size:11px}
+.qcard{margin:4px 16px 0;background:var(--s1);border:1px solid #DCE5F2;border-radius:var(--r2);padding:18px 16px}
+.qcard .qt{font:700 var(--t-xs) var(--f);color:var(--tec-tx);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+.qcard .qq{font:600 var(--t-l)/1.4 var(--ft);color:var(--pri)}
+#quiz .opts{grid-template-columns:1fr;gap:8px}
+#quiz .opt{display:flex;align-items:center;gap:12px;min-height:56px;padding:10px 12px;text-align:left;font:600 var(--t-s)/1.3 var(--f)}
+#quiz .opt .lt{flex:0 0 32px;height:32px;border-radius:50%;background:var(--s2);color:var(--pri);display:grid;place-items:center;font:800 16px var(--f)}
+#quiz .opt .ot{flex:1}
+#quiz .opt.ok::after,#quiz .opt.ko::after{margin-left:auto}
+.sheet .e{font-size:var(--t-s);margin-top:8px;color:var(--tx);background:rgba(255,255,255,.75);border-radius:var(--r1);padding:8px 10px;line-height:1.4}
+#quiz .opt.ok .lt,#quiz .opt.ko .lt{background:rgba(255,255,255,.25);color:#fff}
+.leg .ic{border:0}
+/* kit de pantallas (?pantalla=…): sin la franja comercial de la portada de la demo */
+.kit .pitch{display:none}
+.kit .bar i{transition:none}
+
+.vista-tag{margin:0 0 14px;padding:8px 12px;border-radius:10px;background:var(--s2,#E8F1FF);color:var(--pri,#082D6B);font:600 13px var(--f,Inter,sans-serif);text-align:center}
+.kit .vista-tag{display:none}
+
+.school{display:flex;align-items:center;gap:10px;min-width:0}
+.school .mono{flex:0 0 36px;width:36px;height:36px;border-radius:10px;background:var(--pri);color:#fff;display:grid;place-items:center;font:700 14px/1 var(--ft);letter-spacing:.02em}
+.school .sname{font:600 17px/1.2 var(--ft);color:var(--pri);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.powered{display:flex;align-items:center;justify-content:center;gap:6px;font:500 12px/1 var(--fu);color:var(--tx2);margin:20px 0 4px}
+.powered .pmark{width:10px;height:12px;display:inline-flex}.powered .pmark svg{width:100%;height:100%}
+
+:root{--pri:#082D6B;--acc:#FF7A00}
+</style></head><body>
+<div class="wrap" id="main">
+
+<div id="gate" class="hide">
+  <div class="vista-tag">📱 Vista del alumno · demo con datos ficticios</div>
+  <div class="schoolbar"><div class="school"><span class="mono" aria-hidden="true">EV</span><span class="sname">Escuela de Vuelo Demo</span></div><span class="demo-tag">DEMO</span></div>
+  <h1>✈️ Entrena para tu examen teórico</h1>
+  <div class="sub">Tu escuela te ha preparado esta práctica. Versión de demostración.</div>
+  <div class="guide"><span>👉 Escribe el <b>código de demostración</b> y pulsa <b>«Entrar»</b>. El código es <b>DEMO</b>.</span></div>
+  <div class="card"><label style="margin-top:0">Código de acceso</label><input id="code" autocomplete="off" autocapitalize="characters" placeholder="DEMO" style="text-transform:uppercase;letter-spacing:2px;font-size:20px"></div>
+  <div class="info">🔒 Esto es una <b>demo</b>: tus respuestas se guardan solo en este dispositivo. No se envía ningún dato a ningún servidor.</div>
+  <div class="err" id="codeErr"></div>
+  <button class="btn btn-1" id="codeGo">Entrar</button>
+  <div class="sub" style="text-align:center;margin-top:16px;font-size:12px">Preguntas de ejemplo; no son de ningún examen oficial.</div>
+  <div class="powered"><span class="pmark"><svg viewBox="0 0 42 48" aria-hidden="true" style="color:#FF7A00"><path d="M7 5 L35 24 L7 43" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Powered by Prendivo</div>
+</div>
+
+<div id="nameScr" class="hide">
+  <div class="schoolbar"><div class="school"><span class="mono" aria-hidden="true">EV</span><span class="sname">Escuela de Vuelo Demo</span></div></div>
+  <h1>✈️ ¡Te damos la bienvenida a bordo!</h1>
+  <div class="guide"><span>👉 Escribe tu <b>nombre</b> y pulsa <b>«Continuar»</b>. Así la app te saludará por tu nombre. Solo se guarda en este dispositivo.</span></div>
+  <div class="card"><label style="margin-top:0">Tu nombre</label><input id="nm" autocomplete="given-name"></div>
+  <div class="err" id="nmErr"></div>
+  <button class="btn btn-1" id="nmGo">Continuar</button>
+</div>
+
+<div id="intro" class="hide">
+  <div class="schoolbar"><div class="school"><span class="mono" aria-hidden="true">EV</span><span class="sname">Escuela de Vuelo Demo</span></div></div>
+  <h1 id="introH">👋 ¡Hola!</h1>
+  <div class="sub">Esta app te va tomando la lección con preguntas de teórica de piloto. Te lo explico en 5 pasos.</div>
+  <div class="card" id="introBody"></div>
+  <div class="dots" id="dots"></div>
+  <button class="btn btn-1" id="introNext">Siguiente</button>
+  <button class="btn btn-2" id="introSkip">Saltar instrucciones</button>
+</div>
+
+<div id="home" class="hide">
+  <div class="schoolbar"><div class="school"><span class="mono" aria-hidden="true">EV</span><span class="sname">Escuela de Vuelo Demo</span></div><span class="demo-tag">DEMO</span></div>
+  <div class="top"><div class="hi" id="hiName">Hola</div><span class="chip" id="chStreak"><span class="i" id="icStreak"></span><span id="hStreak">0</span></span><span class="chip" id="chLevel"><span class="i" id="icLevel"></span><span id="hLevel">Nivel 1</span></span></div>
+  <div class="note hide" id="hello"></div>
+  <div class="card goal"><button class="ring" id="gRing" aria-label="Cambiar objetivo diario"><span id="gTxt"></span></button><div><div class="t" id="gT"></div><div class="s" id="gS"></div></div></div>
+  <div class="guide" data-g="home"><span id="hguide"></span><button class="gx">Ya lo sé</button></div>
+  <button class="btn btn-1 col" id="goRoute" style="min-height:76px"><span>✈️ Seguir mi ruta</span><small id="routeNext"></small></button>
+  <div class="grid2">
+    <button class="btn btn-2 col" id="goSrs"><span>🧠 Repaso</span><small id="srsTxt"></small></button>
+    <button class="btn btn-2 col" id="goFree"><span>🎲 Práctica libre</span><small>Tú eliges el tema</small></button>
+  </div>
+</div>
+
+<div id="free" class="hide">
+  <h1>🎲 Práctica libre</h1>
+  <div class="guide" data-g="free"><span>👉 Elige <b>el tema</b> y <b>cuántas preguntas</b> quieres, y pulsa <b>«Empezar»</b>. Esto no cuenta para tu ruta, pero sí para tu racha y tus puntos.</span><button class="gx">Ya lo sé</button></div>
+  <div class="card"><label style="margin-top:0">Tema</label><select id="tema"></select>
+    <label>¿Cuántas preguntas?</label><div class="row" id="num"></div>
+    <label>Orden</label><div class="row" id="ord"></div></div>
+  <button class="btn btn-1" id="go">Empezar</button>
+  <button class="btn btn-2" id="freeBack">Volver al inicio</button>
+</div>
+
+<div id="route" class="hide">
+  <div class="schoolbar"><div class="school"><span class="mono" aria-hidden="true">EV</span><span class="sname">Escuela de Vuelo Demo</span></div></div>
+  <h1>🗺️ Mi ruta de vuelo</h1>
+  <div class="guide" data-g="route"><span>Cada <b>escala</b> es un tema. Pulsa <b>«Volar»</b> en tu escala actual: son 5 preguntas. Con <b>4 o más</b> aciertos queda <b>certificada</b> y se desbloquea la siguiente.</span><button class="gx">Ya lo sé</button></div>
+  <div class="card"><div class="legs" id="legs"></div><div id="legsNext"></div></div>
+</div>
+
+<div id="progress" class="hide">
+  <div class="schoolbar"><div class="school"><span class="mono" aria-hidden="true">EV</span><span class="sname">Escuela de Vuelo Demo</span></div></div>
+  <h1>📈 Mi progreso</h1>
+  <div class="card"><div class="lvl"><div class="ic" id="pLvIc"></div><div style="flex:1"><div class="nm" id="pLvNm"></div><div class="xp" id="pLvXp"></div><div class="bar"><i id="pLvBar"></i></div></div></div></div>
+  <div class="card stats"><div><b id="pStreak"></b><span>días de racha</span></div><div><b id="pShield"></b><span id="pShieldL">protectores</span></div><div><b id="pDom"></b><span>dominadas</span></div><div><b id="pBdg"></b><span>medallas</span></div></div>
+  <div class="card"><h2>🎯 Objetivo diario</h2><div class="sub" style="margin:0 0 8px">Preguntas al día. Tu racha solo suma los días en que lo cumples.</div><div class="row" id="goalSel"></div></div>
+  <div class="card"><h2>Medallas</h2><div class="badges" id="pBadges"></div></div>
+  <div class="card"><h2>Temas</h2><div class="sub" style="margin:0 0 10px">Una pregunta está <b>dominada</b> cuando la última vez que te salió la acertaste.</div><div id="pTopics"></div></div>
+  <div class="card"><h2>Últimos tests</h2><div id="pSess"></div></div>
+  <button class="btn btn-2" id="help">❓ Ver las instrucciones</button>
+  <div class="sub" style="text-align:center;margin-top:16px;font-size:12px">Preguntas de ejemplo; no son de ningún examen oficial.</div>
+  <div class="powered"><span class="pmark"><svg viewBox="0 0 42 48" aria-hidden="true" style="color:#FF7A00"><path d="M7 5 L35 24 L7 43" stroke="currentColor" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></span>Powered by Prendivo</div>
+</div>
+
+<div id="cele" class="hide"><div class="cele" id="celeBody"></div></div>
+
+<div id="end" class="hide">
+  <div class="res"><div class="sub" style="margin:8px 0 0" id="det"></div><div class="big" id="pct"></div><div class="cmp" id="cmp"></div><div style="margin-top:6px" id="msg"></div></div>
+  <div class="card" style="margin-top:14px"><div style="color:var(--tec-tx);font-weight:800;margin-bottom:10px" id="xpGain"></div><div class="lvl"><div class="ic" id="eLvIc"></div><div style="flex:1"><div class="nm" id="eLvNm"></div><div class="xp" id="eLvXp"></div><div class="bar"><i id="eLvBar"></i></div></div></div></div>
+  <div id="wins"></div>
+  <div class="guide" data-g="end" style="margin-top:12px"><span id="eguide"></span><button class="gx">Ya lo sé</button></div>
+  <button class="btn btn-1" id="endMain"></button>
+  <button class="btn btn-2" id="home2">Volver al inicio</button>
+</div>
+
+</div>
+
+<div id="quiz" class="hide">
+  <div class="qtop"><button class="x" id="quit" aria-label="Salir">✕</button><div class="bar"><i id="prog"></i></div><span class="n" id="cnt"></span></div>
+  <div class="qcard"><div class="qt" id="qTema"></div><div class="qq" id="qTxt"></div></div>
+  <div class="qmid"><div class="guide hide" id="qguideW"><span id="qguide"></span><button class="gx" id="qgx">Ya lo sé</button></div></div>
+  <div class="qbot"><div class="opts" id="opts"></div>
+    <div class="sheet hide" id="sheet"><div class="t" id="fbT"></div><div class="s" id="fbS"></div><div class="e hide" id="fbE"></div><button class="btn btn-1" id="next">Siguiente</button></div></div>
+</div>
+
+<nav class="tabs hide" id="tabs"><button data-tab="home"><b>🏠</b>Inicio</button><button data-tab="route"><b>🗺️</b>Ruta</button><button data-tab="progress"><b>📈</b>Progreso</button></nav>
+
+<script>
+const D={"names":{"met":"Meteorología","nav":"Navegación","pof":"Principios de vuelo","ops":"Procedimientos operacionales","com":"Comunicaciones","hf":"Factores humanos"},"qs":[{"n":1,"t":"met","q":"¿Qué tipo de nube se asocia normalmente a tormentas con rayos, granizo y turbulencia fuerte?","o":["Cirrostrato","Cumulonimbo","Estrato","Altocúmulo"],"a":"B","e":"El cumulonimbo es una nube de gran desarrollo vertical: es la nube de tormenta. Hay que evitarlo siempre con amplio margen."},{"n":2,"t":"met","q":"En la atmósfera estándar internacional (ISA), ¿qué temperatura hay al nivel medio del mar?","o":["0 °C","10 °C","20 °C","15 °C"],"a":"D","e":"La ISA fija 15 °C y 1013,25 hPa al nivel medio del mar, con un descenso de unos 2 °C por cada 1000 ft (6,5 °C por km)."},{"n":3,"t":"met","q":"Si la temperatura y el punto de rocío están muy próximos, ¿qué es más probable?","o":["Niebla o nubes bajas","Viento fuerte y racheado","Cielo despejado con muy buena visibilidad","Calima por polvo en suspensión"],"a":"A","e":"Cuando la temperatura se acerca al punto de rocío, el aire está casi saturado y el vapor se condensa: niebla o nubes bajas."},{"n":4,"t":"met","q":"En el hemisferio norte, por encima de la capa de fricción, ¿cómo circula el viento alrededor de una borrasca (baja presión)?","o":["En sentido horario","Directamente hacia el centro, sin girar","En sentido antihorario","Siempre de norte a sur"],"a":"C","e":"En el hemisferio norte, el viento gira en sentido antihorario alrededor de las bajas y horario alrededor de las altas."},{"n":5,"t":"met","q":"Vuelas de una zona de alta presión a otra de baja presión sin actualizar el reglaje del altímetro. ¿Qué ocurre?","o":["Vuelas más alto de lo que indica el altímetro","La altitud indicada es exacta","Vuelas más bajo de lo que indica el altímetro","El altímetro deja de funcionar"],"a":"C","e":"Al bajar la presión, el altímetro sin reajustar marca de más: el avión está más bajo de lo indicado. «De alta a baja, cuidado abajo»."},{"n":6,"t":"nav","q":"¿A cuántas millas náuticas equivale un minuto de arco de latitud?","o":["1 NM","1,5 NM","60 NM","10 NM"],"a":"A","e":"Un minuto de latitud equivale a una milla náutica (1852 m). Por eso un grado de latitud son 60 NM."},{"n":7,"t":"nav","q":"Tu rumbo verdadero es 090° y la variación magnética es 3° Este. ¿Cuál es el rumbo magnético?","o":["093°","090°","270°","087°"],"a":"D","e":"Con variación Este se resta para pasar de verdadero a magnético: 090° − 3° = 087°. «Este, se resta»."},{"n":8,"t":"nav","q":"Con una velocidad respecto al suelo de 120 kt, ¿cuánto tardas en recorrer 30 NM?","o":["10 minutos","15 minutos","20 minutos","25 minutos"],"a":"B","e":"120 kt son 2 NM por minuto. 30 NM ÷ 2 NM/min = 15 minutos."},{"n":9,"t":"nav","q":"¿Qué es la deriva?","o":["El ángulo entre el rumbo de la aeronave y su derrota sobre el suelo, debido al viento","La diferencia entre el norte verdadero y el norte magnético en un punto de la carta","El error de la brújula causado por los campos magnéticos del propio avión","La diferencia entre la altitud de presión y la altitud de densidad a la que vuela"],"a":"A","e":"La deriva es el ángulo entre hacia dónde apunta el morro (rumbo) y por dónde avanza el avión sobre el suelo (derrota)."},{"n":10,"t":"nav","q":"¿Qué son los meridianos?","o":["Líneas paralelas al ecuador que sirven para medir la latitud","Líneas que unen puntos de igual variación magnética","Líneas que unen los polos y sirven para medir la longitud","Líneas que unen puntos de igual presión"],"a":"C","e":"Los meridianos van de polo a polo y miden la longitud. Los paralelos son los que miden la latitud."},{"n":11,"t":"pof","q":"¿Qué ocurre si el ala supera el ángulo de ataque crítico?","o":["La sustentación aumenta sin límite","La resistencia desaparece","El avión acelera de forma automática","Entra en pérdida y la sustentación cae bruscamente"],"a":"D","e":"Por encima del ángulo de ataque crítico, el flujo de aire se desprende del extradós y el ala entra en pérdida, a cualquier velocidad."},{"n":12,"t":"pof","q":"En vuelo recto y nivelado, ¿qué fuerza se opone al empuje?","o":["La sustentación","La resistencia","El peso","La fuerza centrífuga"],"a":"B","e":"Las cuatro fuerzas forman dos parejas: sustentación frente a peso y empuje frente a resistencia."},{"n":13,"t":"pof","q":"En un viraje nivelado con 60° de alabeo, ¿cuál es el factor de carga?","o":["1 g","1,5 g","2 g","3 g"],"a":"C","e":"El factor de carga en un viraje nivelado es 1 / cos(alabeo). Con 60°, 1 / 0,5 = 2 g."},{"n":14,"t":"pof","q":"¿Qué efecto principal tiene desplegar los flaps?","o":["Aumentan la sustentación y la resistencia, y permiten volar más despacio","Reducen la sustentación y la resistencia, y permiten volar más deprisa","Reducen la resistencia sin cambiar la sustentación","Aumentan la velocidad de pérdida y alargan el aterrizaje"],"a":"A","e":"Los flaps aumentan la curvatura del ala: más sustentación y más resistencia, menor velocidad de pérdida y aproximaciones más lentas y pronunciadas."},{"n":15,"t":"pof","q":"¿Alrededor de qué eje controla el timón de profundidad el movimiento de la aeronave?","o":["El eje longitudinal (alabeo)","El eje lateral (cabeceo)","El eje vertical (guiñada)","No actúa sobre ningún eje"],"a":"B","e":"Profundidad → cabeceo (eje lateral). Alerones → alabeo (eje longitudinal). Timón de dirección → guiñada (eje vertical)."},{"n":16,"t":"ops","q":"Con el QNH del aeródromo ajustado y el avión en tierra en ese aeródromo, ¿qué indica el altímetro?","o":["Cero","La altitud de presión estándar","La altura sobre el obstáculo más alto","La elevación del aeródromo"],"a":"D","e":"Con QNH, el altímetro indica altitud sobre el nivel medio del mar; en tierra, la elevación del aeródromo. Con QFE indicaría cero."},{"n":17,"t":"ops","q":"¿Cuándo es más probable que se forme hielo en el carburador?","o":["Con aire seco y temperaturas exteriores por debajo de −20 °C","Con aire muy seco, sea cual sea la temperatura","Con el motor a máxima potencia en un día caluroso y seco","Con temperaturas moderadas y humedad alta, incluso en días templados"],"a":"D","e":"La expansión del aire y la evaporación del combustible enfrían mucho el carburador. Con humedad alta puede formarse hielo aunque fuera haga calor, sobre todo con poca potencia (descenso o ralentí)."},{"n":18,"t":"ops","q":"Si no se publica otra cosa, ¿hacia qué lado se hacen los virajes del circuito de tránsito de aeródromo?","o":["A la derecha","A la izquierda","Hacia el lado del que sople el viento","Es indiferente"],"a":"B","e":"El circuito normalizado es a izquierdas. Si un aeródromo usa circuito a derechas, debe estar publicado o indicado."},{"n":19,"t":"ops","q":"¿Cuándo genera un avión la estela turbulenta más intensa?","o":["Cuando va pesado, lento y con configuración limpia","Cuando va ligero, rápido y con flaps","Solo cuando está rodando por tierra","Cuando vuela a gran altitud y alta velocidad"],"a":"A","e":"La estela depende de la sustentación que genera el ala: es máxima con mucho peso, poca velocidad y sin flaps. Por eso es crítica en despegues y aterrizajes."},{"n":20,"t":"ops","q":"Ante una emergencia en vuelo, ¿cuál es el orden de prioridades recomendado?","o":["Comunicar, navegar y volar el avión","Navegar, comunicar y volar el avión","Volar el avión, navegar y comunicar","Comunicar, volar el avión y navegar"],"a":"C","e":"Primero mantener el control del avión; después saber dónde estás y adónde vas; y por último comunicar."},{"n":21,"t":"com","q":"¿Qué código de transpondedor indica fallo de comunicaciones?","o":["7600","7500","7700","7000"],"a":"A","e":"7600 = fallo de comunicaciones. 7500 = interferencia ilícita. 7700 = emergencia general. 7000 = código VFR de conspicuidad en Europa."},{"n":22,"t":"com","q":"¿Cuándo se emplea la palabra «MAYDAY»?","o":["En urgencia, sin peligro inminente","Para comprobar el funcionamiento de la radio","En socorro: peligro grave e inminente que requiere ayuda inmediata","Para pedir permiso de rodaje"],"a":"C","e":"MAYDAY es la señal de socorro. Para una urgencia sin peligro inminente se usa «PAN PAN»."},{"n":23,"t":"com","q":"En el alfabeto de deletreo de la OACI, ¿qué palabra corresponde a la letra J?","o":["Jaguar","Juliett","Júpiter","Joker"],"a":"B","e":"J se deletrea «Juliett». Otros ejemplos: A, Alfa; K, Kilo; Q, Quebec."},{"n":24,"t":"com","q":"¿Qué significa «WILCO» en radiotelefonía?","o":["Repita su último mensaje","Espere, le llamaré","Sí, afirmativo","He recibido su mensaje, lo he entendido y cumpliré"],"a":"D","e":"WILCO viene de «will comply»: recibido, entendido y se cumplirá. Para «sí» se usa «AFIRMO» o «AFFIRM»."},{"n":25,"t":"com","q":"Una aeronave en vuelo recibe desde la torre una luz verde fija. ¿Qué significa?","o":["Regrese para aterrizar","Autorizado a aterrizar","Ceda el paso y siga en circuito","Aeródromo inseguro, no aterrice"],"a":"B","e":"En vuelo: verde fija, autorizado a aterrizar; verde intermitente, regrese para aterrizar; roja fija, ceda el paso; roja intermitente, no aterrice."},{"n":26,"t":"hf","q":"¿Por qué es especialmente peligrosa la hipoxia?","o":["Porque siempre provoca un dolor de cabeza intenso que obliga a abandonar el vuelo","Porque aparece incluso por debajo de 1000 ft en cualquier persona sana","Porque desaparece sola al seguir subiendo, lo que confunde al piloto","Porque sus primeros síntomas, como la euforia o el juicio alterado, pueden pasar desapercibidos"],"a":"D","e":"La hipoxia es insidiosa: el piloto puede sentirse bien mientras pierde capacidad de juicio. Hay que conocer los síntomas propios y usar oxígeno cuando la altitud lo requiera."},{"n":27,"t":"hf","q":"Volando sin referencias visuales externas, ¿qué debe hacer el piloto para evitar la desorientación espacial?","o":["Guiarse por las sensaciones del oído interno","Mover la cabeza con rapidez para orientarse","Confiar en los instrumentos de vuelo","Fiarse de la sensación de «asiento»"],"a":"C","e":"Sin horizonte visible, el oído interno engaña. La regla es creer a los instrumentos y no a las sensaciones."},{"n":28,"t":"hf","q":"¿Cómo elimina el cuerpo el alcohol?","o":["A un ritmo más o menos constante que no se acelera con café ni con ejercicio","Mucho más rápido si se toma café cargado o se bebe mucha agua","Casi por completo tras una ducha fría y un rato de ejercicio","En una hora como máximo, sea cual sea la cantidad ingerida"],"a":"A","e":"El hígado elimina el alcohol a un ritmo aproximadamente fijo. Solo el tiempo lo reduce; los «trucos» no funcionan."},{"n":29,"t":"hf","q":"En un avión de pistón, una fuga en el sistema de calefacción de cabina puede introducir:","o":["Oxígeno puro","Nitrógeno","Vapor de agua inofensivo","Monóxido de carbono"],"a":"D","e":"La calefacción suele aprovechar el calor del escape. Una fuga puede meter monóxido de carbono, que no huele ni se ve: cierra la calefacción y ventila."},{"n":30,"t":"hf","q":"Al aproximarte a una pista más estrecha de lo habitual, ¿qué ilusión puedes sufrir?","o":["Creer que estás más bajo de lo real y quedarte alto","Creer que estás más alto de lo real y hacer una aproximación demasiado baja","Creer que la pista está más cerca y aterrizar largo","Ninguna: la anchura de la pista no influye"],"a":"B","e":"Una pista más estrecha de lo habitual da la sensación de ir más alto de lo real: el piloto tiende a bajar demasiado y quedarse corto. Usa el PAPI si lo hay."}]};
+const IC={"lvl":["<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M17 14 32 5l15 9v45H17z\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"15\" r=\"3.2\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"51.0\" width=\"26\" height=\"2.5\" rx=\"1\" fill=\"#FF7A00\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M17 14 32 5l15 9v45H17z\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"15\" r=\"3.2\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"51.0\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M17 14 32 5l15 9v45H17z\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"15\" r=\"3.2\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"51.0\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"43.5\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M17 14 32 5l15 9v45H17z\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"15\" r=\"3.2\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"51.0\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"43.5\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"36.0\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M17 14 32 5l15 9v45H17z\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"15\" r=\"3.2\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"51.0\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"43.5\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"36.0\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"28.5\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M17 14 32 5l15 9v45H17z\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"15\" r=\"3.2\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"51.0\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"43.5\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"36.0\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/><rect x=\"19\" y=\"28.5\" width=\"26\" height=\"4.5\" rx=\"1\" fill=\"#FF7A00\"/><polygon fill=\"#FF7A00\" points=\"32.0,21.0 33.5,24.9 37.7,25.1 34.5,27.8 35.5,31.9 32.0,29.6 28.5,31.9 29.5,27.8 26.3,25.1 30.5,24.9\"/></svg>","<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"#FF7A00\" d=\"M28 30 5 23l3 5-2 1 6 3-2 1 8 3h10z\"/><path fill=\"#FF7A00\" transform=\"matrix(-1 0 0 1 64 0)\" d=\"M28 30 5 23l3 5-2 1 6 3-2 1 8 3h10z\"/><circle cx=\"32\" cy=\"32\" r=\"10\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"3\"/><polygon fill=\"#FF7A00\" points=\"32.0,26.0 33.6,30.2 38.2,30.5 34.7,33.4 35.8,37.8 32.0,35.3 28.2,37.8 29.3,33.4 25.8,30.5 30.4,30.2\"/></svg>"],"med":{"first":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><path fill=\"#FF7A00\" transform=\"rotate(45 32 32) translate(16.5 16.5) scale(.52)\" d=\"M32 6c2 0 3 2 3 5v12l17 10v4l-17-5v11l5 4v3l-8-2-8 2v-3l5-4V32l-17 5v-4l17-10V11c0-3 1-5 3-5z\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><path fill=\"#9AABC6\" transform=\"rotate(45 32 32) translate(16.5 16.5) scale(.52)\" d=\"M32 6c2 0 3 2 3 5v12l17 10v4l-17-5v11l5 4v3l-8-2-8 2v-3l5-4V32l-17 5v-4l17-10V11c0-3 1-5 3-5z\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"perfect":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><polygon fill=\"#FF7A00\" points=\"32.0,18.0 35.8,27.7 46.3,28.4 38.2,35.0 40.8,45.1 32.0,39.5 23.2,45.1 25.8,35.0 17.7,28.4 28.2,27.7\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><polygon fill=\"#9AABC6\" points=\"32.0,18.0 35.8,27.7 46.3,28.4 38.2,35.0 40.8,45.1 32.0,39.5 23.2,45.1 25.8,35.0 17.7,28.4 28.2,27.7\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"row10":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><path fill=\"#FF7A00\" transform=\"translate(17 15) scale(.47)\" d=\"M32 6c3 9 16 15 16 30a16 16 0 0 1-32 0c0-8 5-12 7-17 2 4 3 6 6 7 1-7-1-13 3-20z\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><path fill=\"#9AABC6\" transform=\"translate(17 15) scale(.47)\" d=\"M32 6c3 9 16 15 16 30a16 16 0 0 1-32 0c0-8 5-12 7-17 2 4 3 6 6 7 1-7-1-13 3-20z\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"row25":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><path fill=\"#FF7A00\" d=\"M36 15 22 35h9l-3 14 15-21h-9z\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><path fill=\"#9AABC6\" d=\"M36 15 22 35h9l-3 14 15-21h-9z\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"d3":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><rect x=\"19\" y=\"21\" width=\"26\" height=\"23\" rx=\"3\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 28h26M25 17v6M39 17v6\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M25 36l4 3 7-7\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><rect x=\"19\" y=\"21\" width=\"26\" height=\"23\" rx=\"3\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M19 28h26M25 17v6M39 17v6\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M25 36l4 3 7-7\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"d7":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><circle cx=\"32\" cy=\"32\" r=\"14\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 24v8l6 4\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"14\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M32 24v8l6 4\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"q100":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><rect x=\"22\" y=\"17\" width=\"20\" height=\"28\" rx=\"3\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M27 25h10M27 31h10M27 37h6\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><rect x=\"22\" y=\"17\" width=\"20\" height=\"28\" rx=\"3\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M27 25h10M27 31h10M27 37h6\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"q500":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><rect x=\"26\" y=\"21\" width=\"18\" height=\"25\" rx=\"3\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22 41V20a3 3 0 0 1 3-3h14M18 37V16a3 3 0 0 1 3-3h12\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 29h10M30 35h10\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><rect x=\"26\" y=\"21\" width=\"18\" height=\"25\" rx=\"3\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M22 41V20a3 3 0 0 1 3-3h14M18 37V16a3 3 0 0 1 3-3h12\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M30 29h10M30 35h10\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"topic":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><path d=\"M32 22c-4-3-9-3-14-2v22c5-1 10-1 14 2 4-3 9-3 14-2V20c-5-1-10-1-14 2zM32 22v22\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><path d=\"M32 22c-4-3-9-3-14-2v22c5-1 10-1 14 2 4-3 9-3 14-2V20c-5-1-10-1-14 2zM32 22v22\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"fails0":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><rect x=\"20\" y=\"18\" width=\"24\" height=\"29\" rx=\"3\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M27 18v-3h10v3\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 33l4 4 8-9\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><rect x=\"20\" y=\"18\" width=\"24\" height=\"29\" rx=\"3\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M27 18v-3h10v3\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M26 33l4 4 8-9\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"half":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><circle cx=\"32\" cy=\"32\" r=\"14\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path fill=\"#FF7A00\" d=\"M32 18a14 14 0 0 1 0 28z\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"14\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path fill=\"#9AABC6\" d=\"M32 18a14 14 0 0 1 0 28z\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"all":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><circle cx=\"32\" cy=\"32\" r=\"15\" fill=\"#FF7A00\"/><path d=\"M25 32l5 5 9-10\" stroke=\"#FFFFFF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"15\" fill=\"#9AABC6\"/><path d=\"M25 32l5 5 9-10\" stroke=\"#FFFFFF\" stroke-width=\"4\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"goal1":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><circle cx=\"32\" cy=\"32\" r=\"14\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"7.5\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"2.5\" fill=\"#FF7A00\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"14\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"7.5\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"32\" cy=\"32\" r=\"2.5\" fill=\"#9AABC6\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"shield":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><circle cx=\"32\" cy=\"32\" r=\"11\" stroke=\"#FF7A00\" stroke-width=\"7\" fill=\"none\"/><path d=\"M24.6 24.6l-4.9-4.9M39.4 24.6l4.9-4.9M39.4 39.4l4.9 4.9M24.6 39.4l-4.9 4.9\" stroke=\"#FFFFFF\" stroke-width=\"4.5\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"11\" stroke=\"#9AABC6\" stroke-width=\"7\" fill=\"none\"/><path d=\"M24.6 24.6l-4.9-4.9M39.4 24.6l4.9-4.9M39.4 39.4l4.9 4.9M24.6 39.4l-4.9 4.9\" stroke=\"#FFFFFF\" stroke-width=\"4.5\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"esc1":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><path fill=\"#FF7A00\" d=\"M32 48s-12-11-12-20a12 12 0 0 1 24 0c0 9-12 20-12 20z\"/><circle cx=\"32\" cy=\"28\" r=\"4.5\" fill=\"#FFFFFF\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><path fill=\"#9AABC6\" d=\"M32 48s-12-11-12-20a12 12 0 0 1 24 0c0 9-12 20-12 20z\"/><circle cx=\"32\" cy=\"28\" r=\"4.5\" fill=\"#FFFFFF\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"esc10":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><circle cx=\"32\" cy=\"32\" r=\"14\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path fill=\"#FF7A00\" d=\"M32 21l4 11-4 11-4-11z\"/><circle cx=\"32\" cy=\"32\" r=\"2\" fill=\"#FFFFFF\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"14\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path fill=\"#9AABC6\" d=\"M32 21l4 11-4 11-4-11z\"/><circle cx=\"32\" cy=\"32\" r=\"2\" fill=\"#FFFFFF\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"route":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><path d=\"M22 47V17\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path fill=\"#FF7A00\" d=\"M24 18h20v15H24z\"/><path fill=\"#FFFFFF\" d=\"M29 18h5v5h-5zM39 18h5v5h-5zM34 23h5v5h-5zM24 23h5v5h-5zM29 28h5v5h-5zM39 28h5v5h-5z\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><path d=\"M22 47V17\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path fill=\"#9AABC6\" d=\"M24 18h20v15H24z\"/><path fill=\"#FFFFFF\" d=\"M29 18h5v5h-5zM39 18h5v5h-5zM34 23h5v5h-5zM24 23h5v5h-5zM29 28h5v5h-5zM39 28h5v5h-5z\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"},"srs1":{"on":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#FF7A00\" stroke-width=\"4\"/><circle cx=\"32\" cy=\"32\" r=\"21.5\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"1\" opacity=\".35\"/><circle cx=\"21\" cy=\"29\" r=\"8\" fill=\"#FF7A00\"/><circle cx=\"43\" cy=\"29\" r=\"8\" fill=\"#FF7A00\"/><circle cx=\"32\" cy=\"29\" r=\"9\" fill=\"#FF7A00\"/><path d=\"M32 34v8c0 3 2 5 5 4\" stroke=\"#FF7A00\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\"/><circle cx=\"28.5\" cy=\"28\" r=\"1.6\" fill=\"#FFFFFF\"/><circle cx=\"35.5\" cy=\"28\" r=\"1.6\" fill=\"#FFFFFF\"/></svg>","off":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"27\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"4\"/><circle cx=\"21\" cy=\"29\" r=\"8\" fill=\"#9AABC6\"/><circle cx=\"43\" cy=\"29\" r=\"8\" fill=\"#9AABC6\"/><circle cx=\"32\" cy=\"29\" r=\"9\" fill=\"#9AABC6\"/><path d=\"M32 34v8c0 3 2 5 5 4\" stroke=\"#9AABC6\" stroke-width=\"3.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"5\"/><circle cx=\"28.5\" cy=\"28\" r=\"1.6\" fill=\"#FFFFFF\"/><circle cx=\"35.5\" cy=\"28\" r=\"1.6\" fill=\"#FFFFFF\"/><circle cx=\"49\" cy=\"49\" r=\"10\" fill=\"#FFFFFF\"/><rect x=\"44\" y=\"47\" width=\"10\" height=\"8\" rx=\"1.5\" fill=\"#5B6B85\"/><path d=\"M46 47v-2.5a3 3 0 0 1 6 0V47\" stroke=\"#5B6B85\" stroke-width=\"2\" fill=\"none\"/></svg>"}},"esc":{"done":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"#22A55A\"/><path d=\"M24 32l5 5 11-11\" stroke=\"#fff\" stroke-width=\"4.5\" fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>","cur":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"28\" fill=\"none\" stroke=\"#FF7A00\" stroke-width=\"3\" opacity=\".45\"/><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"#FF7A00\"/><path fill=\"#FFFFFF\" transform=\"translate(19 19) scale(.41)\" d=\"M32 6c2 0 3 2 3 5v12l17 10v4l-17-5v11l5 4v3l-8-2-8 2v-3l5-4V32l-17 5v-4l17-10V11c0-3 1-5 3-5z\"/></svg>","lock":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><circle cx=\"32\" cy=\"32\" r=\"22\" fill=\"#FFFFFF\" stroke=\"#A9BEDD\" stroke-width=\"3\"/><rect x=\"26\" y=\"30\" width=\"12\" height=\"9\" rx=\"2\" fill=\"#9AABC6\"/><path d=\"M28.5 30v-3a3.5 3.5 0 0 1 7 0v3\" stroke=\"#9AABC6\" stroke-width=\"2.4\" fill=\"none\"/></svg>"},"racha":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"#FF7A00\" d=\"M32 6c3 9 16 15 16 30a16 16 0 0 1-32 0c0-8 5-12 7-17 2 4 3 6 6 7 1-7-1-13 3-20z\"/><path fill=\"#FFB15C\" d=\"M32 30c2 5 8 8 8 14a8 8 0 0 1-16 0c0-4 3-6 4-9 1 2 2 3 3 3 0-3 0-5 1-8z\"/></svg>","shield":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path d=\"M32 6 52 13v16c0 14-9 23-20 29C21 52 12 43 12 29V13z\" fill=\"#FF7A00\"/><path fill=\"#082D6B\" transform=\"translate(21 17) scale(.34)\" d=\"M32 6c3 9 16 15 16 30a16 16 0 0 1-32 0c0-8 5-12 7-17 2 4 3 6 6 7 1-7-1-13 3-20z\"/></svg>","brain":"<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 64 64\"><path fill=\"#FF7A00\" d=\"M31 12c-5-4-13-1-13 5-6 1-8 8-5 12-4 4-2 11 3 13 0 6 8 9 15 6zM33 12c5-4 13-1 13 5 6 1 8 8 5 12 4 4 2 11-3 13 0 6-8 9-15 6z\"/><path d=\"M22 22c3 0 5 2 5 5M18 34c3-2 7-1 8 2M42 22c-3 0-5 2-5 5M46 34c-3-2-7-1-8 2M32 14v37\" stroke=\"#082D6B\" stroke-width=\"2.5\" fill=\"none\" stroke-linecap=\"round\"/></svg>"};
+const CFG={"marca": "Prendivo", "escuela": "Escuela de Vuelo Demo", "color_principal": "#082D6B", "color_accion": "#FF7A00", "firma": "visible", "codigo_demo": "DEMO"};
+const $=id=>document.getElementById(id);
+// Modo kit de pantallas: ?pantalla=inicio|pregunta|fallo|acierto|escala|nivel|ruta|progreso|repaso|acceso
+// Usa otro espacio de localStorage (demo_kit_) con un alumno ficticio coherente; el uso normal (demo_escuela_) no se toca.
+const KIT=new URLSearchParams(location.search).get('pantalla');
+const LS=KIT?'demo_kit_':'demo_escuela_';
+if(KIT){Object.keys(localStorage).filter(k=>k.startsWith(LS)).forEach(k=>localStorage.removeItem(k));
+ const dk=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+ const iso=(n,h)=>{const d=new Date();d.setDate(d.getDate()-n);d.setHours(h,15,0,0);return d.toISOString()};
+ // 9 días de uso: Meteorología y Navegación certificadas, Principios de vuelo en curso, racha de 6 días (hasta ayer), hoy 4 de 10
+ const S=[[9,'*',5,3,18],[8,'met',5,3,19],[6,'met',5,5,18],[6,'*',10,7,21],[5,'nav',5,3,19],[5,'nav',5,4,20],[4,'nav',5,4,18],[4,'SRS',3,2,19],[4,'pof',5,3,21],
+  [3,'*',10,8,19],[3,'met',5,5,20],[2,'SRS',4,3,18],[2,'com',5,2,19],[2,'pof',5,3,21],[1,'*',10,9,20]];
+ const dc={};S.forEach(([n,,q])=>dc[dk(n)]=(dc[dk(n)]||0)+q);dc[dk(0)]=4;
+ const lastK={};[1,2,3,4,5,6,7,8,9,11,12,14,16,21,22,27].forEach(n=>lastK[n]=1);[10,13,17,23].forEach(n=>lastK[n]=0);
+ const st={name:'Lucía',ok:'1',seen:'1',srsInit:'1',qSeen:'9',lastOpen:dk(0),g_home:'1',g_route:'1',g_free:'1',g_end:'1',g_q:'1'};
+ for(const k in st)localStorage.setItem(LS+k,st[k]);
+ const o={fails:[10,13,17,23],last:lastK,sessions:S.map(([n,t,q,ok,h])=>({d:iso(n,h),t,n:q,ok})),xp:1065,
+  badges:['first','perfect','row10','d3','topic','half','goal1','shield','esc1'],days:[6,5,4,3,2,1].map(dk),goal:10,dayCnt:dc,frozen:[],shields:1,goalCount:6,
+  cert:['met','nav'],srs:{10:{b:1,due:dk(0)},13:{b:0,due:dk(0)},23:{b:0,due:dk(0)},17:{b:2,due:dk(-5)}}};
+ for(const k in o)localStorage.setItem(LS+k,JSON.stringify(o[k]));
+ if(KIT==='acceso')['name','ok'].forEach(k=>localStorage.removeItem(LS+k));
+ document.documentElement.classList.add('kit')}
+const LEG_N=5,LEG_PASS=4,NQ=D.qs.length;
+const ld=(k,d)=>{try{return JSON.parse(localStorage.getItem(LS+k))??d}catch(e){return d}};
+let fails=new Set(ld('fails',[])), last=ld('last',{}), sessions=ld('sessions',[]);
+let xp=ld('xp',0), badges=new Set(ld('badges',[])), days=ld('days',[]);
+let goal=ld('goal',10), dayCnt=ld('dayCnt',{}), frozen=ld('frozen',[]), shields=ld('shields',0), goalCount=ld('goalCount',0), cert=new Set(ld('cert',[])), srs=ld('srs',{});
+let shieldMsg='';
+const save=()=>{const o={fails:[...fails],last,sessions:sessions.slice(-200),xp,badges:[...badges],days:days.slice(-400),goal,dayCnt,frozen:frozen.slice(-100),shields,goalCount,cert:[...cert],srs};
+ for(const k in o)localStorage.setItem(LS+k,JSON.stringify(o[k]))};
+const temas={};D.qs.forEach(q=>{(temas[q.t]=temas[q.t]||[]).push(q)});
+const tname=t=>t==='*'?'Todos los temas':t==='FAIL'?'Repaso de falladas':t==='SRS'?'Repaso inteligente':(D.names[t]||t);
+const ROUTE=Object.keys(temas);
+const LEVELS=[[0,'Cadete'],[150,'Alumno piloto'],[500,'Segundo oficial'],[1200,'Primer oficial'],[2500,'Comandante'],[4500,'Comandante instructor'],[7000,'Leyenda del aire']];
+function level(x){let i=0;while(i+1<LEVELS.length&&x>=LEVELS[i+1][0])i++;const cur=LEVELS[i],nx=LEVELS[i+1];
+ return{i,ic:IC.lvl[i],nm:cur[1],txt:nx?`${x} puntos · faltan ${nx[0]-x} para ${nx[1]}`:`${x} puntos · ¡nivel máximo!`,pct:nx?100*(x-cur[0])/(nx[0]-cur[0]):100}}
+const BADGES=[
+ ['first','Primer vuelo','Haz tu primer test'],['perfect','Vuelo perfecto','100 % en un test de 5 o más'],
+ ['row10','En racha','10 aciertos seguidos'],['row25','Imparable','25 aciertos seguidos'],
+ ['d3','Constante','3 días seguidos'],['d7','Disciplina','7 días seguidos'],
+ ['q100','100 preguntas','Responde 100 preguntas'],['q500','500 preguntas','Responde 500 preguntas'],
+ ['topic','Tema dominado','Domina un tema entero'],['fails0','Sin pendientes','Deja a cero tus falladas'],
+ ['half','Medio banco',`Domina ${Math.ceil(NQ/2)} preguntas`],['all','Banco completo',`Domina las ${NQ}`],
+ ['goal1','Objetivo cumplido','Cumple tu objetivo diario'],['shield','Salvavidas','Gana un protector de racha'],
+ ['esc1','Primera escala','Certifica tu primera escala'],['esc10','Navegante','Certifica 3 escalas'],
+ ['route','Ruta completa',`Certifica las ${Object.keys(temas).length} escalas`],['srs1','Memoria de elefante','Domina una pregunta del repaso']];
+const bname=k=>BADGES.find(x=>x[0]===k);
+// demo: sin envío de datos; todo queda en localStorage de este dispositivo
+const NAME=()=>localStorage.getItem(LS+'name')||'piloto';
+// fechas, racha y protectores
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const today=()=>key(new Date());
+const addDays=n=>{const d=new Date();d.setDate(d.getDate()+n);return key(d)};
+const todayCnt=()=>dayCnt[today()]||0;
+function streak(){if(!days.length)return 0;const set=new Set([...days,...frozen]);let c=0;const d=new Date();if(!set.has(today()))d.setDate(d.getDate()-1);
+ while(set.has(key(d))){c++;d.setDate(d.getDate()-1)}return c}
+function applyShields(){if(!days.length)return;const set=new Set([...days,...frozen]);const d=new Date();d.setDate(d.getDate()-1);const miss=[];let g=0;
+ while(!set.has(key(d))&&g<60){miss.push(key(d));d.setDate(d.getDate()-1);g++}
+ if(g>=60||!miss.length)return;
+ if(miss.length<=shields){miss.forEach(k=>frozen.push(k));shields-=miss.length;save();shieldMsg=`🛡️ Tu protector de racha ha salvado ${miss.length===1?'el día de ayer':'los últimos '+miss.length+' días'}. ¡Tu racha sigue viva!`}}
+// repaso inteligente
+if(!localStorage.getItem(LS+'srsInit')){fails.forEach(n=>{if(!srs[n])srs[n]={b:0,due:today()}});localStorage.setItem(LS+'srsInit','1');save()}
+const srsDue=()=>Object.entries(srs).filter(([n,v])=>v.due<=today()).map(([n])=>+n);
+const nextDue=()=>Object.values(srs).map(v=>v.due).sort()[0];
+const fmtD=k=>new Date(k+'T12:00:00').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'short'});
+const dominated=()=>Object.values(last).filter(v=>v===1).length;
+const answered=()=>sessions.reduce((a,s)=>a+s.n,0);
+const curLeg=()=>ROUTE.findIndex(t=>!cert.has(t));
+function srsAfter(n,good){const it=srs[n];if(!good){srs[n]={b:0,due:addDays(1)};fails.add(n);return 0}
+ if(it&&it.due<=today()){const nb=it.b+1;if(nb>=3){delete srs[n];fails.delete(n);return 1}srs[n]={b:nb,due:addDays([1,3,7][nb])}}return 0}
+function checkBadges(p,ctx){const nw=[];const add=k=>{if(!badges.has(k)){badges.add(k);nw.push(k)}};
+ add('first');if(p===100&&ctx.n>=5)add('perfect');if(ctx.bestRow>=10)add('row10');if(ctx.bestRow>=25)add('row25');
+ const s=streak();if(s>=3)add('d3');if(s>=7)add('d7');const a=answered();if(a>=100)add('q100');if(a>=500)add('q500');
+ for(const t in temas)if(temas[t].every(q=>last[q.n]===1)){add('topic');break}
+ if(ctx.failMode&&fails.size===0&&ctx.n>=5)add('fails0');
+ if(goalCount>=1)add('goal1');if(shields>0||frozen.length)add('shield');if(cert.size>=1)add('esc1');if(cert.size>=3)add('esc10');if(cert.size>=ROUTE.length)add('route');
+ if(ctx.srsMastered>0)add('srs1');const dm=dominated();if(dm>=Math.ceil(NQ/2))add('half');if(dm>=NQ)add('all');return nw}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- navegación ----------
+const SCREENS=['gate','nameScr','intro','home','free','route','progress','cele','end','quiz'];
+const TABBED=['home','route','progress'];
+function show(id){SCREENS.forEach(x=>$(x).classList.toggle('hide',x!==id));$('main').classList.toggle('hide',id==='quiz');
+ $('tabs').classList.toggle('hide',!TABBED.includes(id));document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.tab===id));
+ guides();window.scrollTo(0,0)}
+document.querySelectorAll('#tabs button').forEach(b=>b.onclick=()=>({home:goHome,route:routeMap,progress:progress})[b.dataset.tab]());
+// recuadros de indicaciones con «Ya lo sé» (vuelven si pasan más de 7 días sin abrir la app)
+(function(){const lo=localStorage.getItem(LS+'lastOpen');if(lo&&(new Date(today())-new Date(lo))/864e5>7)Object.keys(localStorage).filter(k=>k.startsWith(LS+'g_')).forEach(k=>localStorage.removeItem(k));localStorage.setItem(LS+'lastOpen',today())})();
+function guides(){document.querySelectorAll('.guide[data-g]').forEach(g=>g.classList.toggle('hide',!!localStorage.getItem(LS+'g_'+g.dataset.g)))}
+document.querySelectorAll('.guide[data-g] .gx').forEach(b=>b.onclick=()=>{localStorage.setItem(LS+'g_'+b.parentElement.dataset.g,'1');guides()});
+const icon=(el,svg)=>{el.innerHTML=svg};
+
+// ---------- chips y selectores ----------
+let N=10,ORD='rand';
+function chips(el,vals,cur,set){el.innerHTML='';vals.forEach(([v,l])=>{const b=document.createElement('button');b.className='chip'+(v===cur?' on':'');b.textContent=l;b.onclick=()=>{set(v);chips(el,vals,v,set)};el.appendChild(b)})}
+chips($('num'),[[5,'5'],[10,'10'],[0,'Todas']],N,v=>N=v);
+chips($('ord'),[['rand','Aleatorio'],['seq','En orden']],ORD,v=>ORD=v);
+chips($('goalSel'),[[10,'10'],[20,'20'],[30,'30']],goal,v=>{goal=v;save()});
+{let o='<option value="*">Todos los temas (${NQ})</option>';for(const t in temas)o+=`<option value="${t}">${tname(t)} (${temas[t].length})</option>`;$('tema').innerHTML=o}
+$('gRing').onclick=()=>{goal=goal===10?20:goal===20?30:10;save();chips($('goalSel'),[[10,'10'],[20,'20'],[30,'30']],goal,v=>{goal=v;save()});refresh()};
+
+// ---------- inicio ----------
+function refresh(){
+ const s=streak(),L=level(xp),c=todayCnt(),li=curLeg(),due=srsDue().length,tot=Object.keys(srs).length;
+ $('hiName').textContent=`Hola, ${NAME()}`;$('hStreak').textContent=s;icon($('icStreak'),IC.racha);icon($('icLevel'),L.ic);$('hLevel').textContent=`Nivel ${L.i+1}`;
+ $('chStreak').title=`${s} días de racha`;$('chLevel').title=L.nm;
+ $('gRing').style.setProperty('--p',Math.min(100,Math.round(100*c/goal))+'%');$('gTxt').textContent=c>=goal?'✅':`${c}/${goal}`;
+ $('gT').textContent=c>=goal?'¡Objetivo cumplido! 🎉':sessions.length?`Hoy te faltan ${goal-c}`:`Hoy: ${goal} preguntas`;
+ $('gS').textContent=c>=goal?`Racha de ${s} día${s===1?'':'s'}. ¡Vuelve mañana!`:(s?`Cumple ${goal} preguntas para que tu racha llegue a ${s+(days.includes(today())?0:1)} días.`:`Cumple tu objetivo para empezar tu racha 🔥`)+(shields?` · 🛡️ ${shields}`:'');
+ $('routeNext').textContent=li<0?'¡Ruta completa! Repite la escala que quieras':sessions.length?`Escala ${li+1} de ${ROUTE.length} · ${tname(ROUTE[li])}`:`Tu primera escala: ${tname(ROUTE[li])}. ¡A por ella!`;
+ $('goSrs').disabled=!due;$('srsTxt').textContent=due?`${due} te espera${due===1?'':'n'}`:tot?`Tus fallos vuelven el ${fmtD(nextDue()).split(',')[0]}`:'Aquí vuelven tus fallos';
+ $('hguide').innerHTML=c<goal&&due?`👉 Empieza por el <b>Repaso</b> (${due}) y luego <b>sigue tu ruta</b>.`:'👉 Pulsa <b>«Seguir mi ruta»</b> para continuar.'}
+function goHome(){applyShields();refresh();const h=$('hello');h.textContent=shieldMsg;h.classList.toggle('hide',!shieldMsg);shieldMsg='';
+ show('home')}
+$('goFree').onclick=()=>show('free');$('freeBack').onclick=goHome;
+
+// ---------- instrucciones ----------
+const STEPS=[
+ ['1',`<b>Sigue tu ruta de vuelo.</b> Pulsa el botón <b>«Seguir mi ruta»</b>: son ${LEG_N} preguntas de un tema (una «escala»). Con ${LEG_PASS} o más aciertos la <b>certificas</b> y se desbloquea la siguiente.`],
+ ['2','<b>Responde abajo.</b> Lee el enunciado y pulsa una de las cuatro respuestas: <b>A, B, C o D</b>.'],
+ ['3','<b>Mira si has acertado.</b> Abajo sale una franja <b style="color:var(--ok-tx)">verde ✓</b> si aciertas o <b style="color:var(--ko-tx)">roja ✕</b> si fallas, con la buena marcada y una <b>explicación breve</b>. Pulsa <b>«Siguiente»</b>, que siempre está en el mismo sitio.'],
+ ['4','<b>Sube de nivel y gana medallas.</b> Cada acierto suma puntos y vas ascendiendo de <b>Cadete</b> a <b>Leyenda del aire</b>. En la pestaña <b>Progreso</b> ves tus medallas y cómo llevas cada tema.'],
+ ['5','<b>Cumple tu objetivo diario y repasa.</b> Si haces tus preguntas del día, sumas racha 🔥. Cada 5 días cumplidos ganas un <b>protector de racha</b> 🛡️. Lo que falles vuelve en el <b>Repaso</b> 🧠 al día siguiente, a los 3 días y a la semana.<br><br>🔒 Esta es una <b>demo</b>: tus respuestas se guardan solo en este dispositivo y no se envía ningún dato.']];
+let st=0;
+function intro(){const [n,t]=STEPS[st];$('introBody').innerHTML=`<div class="step"><div class="n">${n}</div><div>${t}</div></div>`;
+ $('dots').innerHTML=STEPS.map((_,i)=>`<i class="${i===st?'on':''}"></i>`).join('');
+ $('introNext').textContent=st<STEPS.length-1?'Siguiente':'¡Entendido, vamos!';$('introSkip').classList.toggle('hide',st===STEPS.length-1)}
+function openIntro(){st=0;intro();$('introH').textContent=`👋 ¡Hola, ${NAME()}!`;show('intro')}
+function closeIntro(){localStorage.setItem(LS+'seen','1');goHome()}
+$('introNext').onclick=()=>{if(st<STEPS.length-1){st++;intro();window.scrollTo(0,0)}else closeIntro()};
+$('introSkip').onclick=closeIntro;$('help').onclick=openIntro;
+
+// ---------- test ----------
+let list=[],idx=0,ok=0,wrong=[],failMode=false,curT='*',row=0,bestRow=0,gained=0,mode='libre',goalHit=false,srsMastered=0;
+function start(qs,fm,t,m){failMode=fm;curT=t;mode=m||'libre';list=qs;idx=0;ok=0;wrong=[];row=0;bestRow=0;gained=0;goalHit=false;srsMastered=0;show('quiz');render()}
+$('go').onclick=()=>{const t=$('tema').value;let qs=t==='*'?[...D.qs]:[...temas[t]];if(ORD==='rand')shuffle(qs);if(N&&qs.length>N)qs=qs.slice(0,N);start(qs,false,t)};
+$('goSrs').onclick=()=>{const due=new Set(srsDue());start(shuffle(D.qs.filter(q=>due.has(q.n))).slice(0,30),true,'SRS','repaso')};
+function startLeg(t){const qs=temas[t];const nd=shuffle(qs.filter(q=>last[q.n]!==1)),dm=shuffle(qs.filter(q=>last[q.n]===1));start([...nd,...dm].slice(0,LEG_N),false,t,'ruta')}
+$('goRoute').onclick=()=>{const li=curLeg();startLeg(ROUTE[li<0?Math.floor(Math.random()*ROUTE.length):li])};
+function qGuide(txt){const seen=+(localStorage.getItem(LS+'qSeen')||0);const off=localStorage.getItem(LS+'g_q')||seen>=3;$('qguideW').classList.toggle('hide',!!off);$('qguide').innerHTML=txt}
+$('qgx').onclick=()=>{localStorage.setItem(LS+'g_q','1');$('qguideW').classList.add('hide')};
+const esc=x=>String(x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function render(){const q=list[idx];$('qTema').textContent=(curT==='SRS'?'🧠 Repaso inteligente · ':'')+tname(q.t);$('qTxt').textContent=q.q;$('cnt').textContent=`${idx+1}/${list.length}`;$('prog').style.width=(100*idx/list.length)+'%';
+ $('sheet').classList.add('hide');qGuide('👉 Lee la pregunta y <b>pulsa abajo la respuesta</b> que creas correcta.');
+ $('opts').innerHTML='';['A','B','C','D'].forEach((L,i)=>{const b=document.createElement('button');b.className='opt';b.dataset.l=L;b.innerHTML=`<span class="lt">${L}</span><span class="ot">${esc(q.o[i])}</span>`;b.onclick=()=>answer(L,b);$('opts').appendChild(b)});
+ window.scrollTo(0,0)}
+const CHEER=['¡Bien!','¡Correcto!','¡Eso es!','¡Perfecto!','¡Bravo!'];
+function answer(L,b){const q=list[idx];const bs=[...$('opts').children];bs.forEach(x=>x.disabled=true);
+ dayCnt[today()]=todayCnt()+1;let goalNow=false;if(todayCnt()===goal&&!days.includes(today())){days.push(today());goalCount++;goalHit=goalNow=true;if(goalCount%5===0&&shields<2){shields++;goalNow='shield'}}
+ const sh=$('sheet');let t,s='';
+ if(L===q.a){ok++;row++;bestRow=Math.max(bestRow,row);const pts=10+(row>=3?5:0);xp+=pts;gained+=pts;last[q.n]=1;srsMastered+=srsAfter(q.n,true);
+  b.classList.add('ok');t=`${CHEER[Math.floor(Math.random()*CHEER.length)]} <span class="plus">+${pts}</span>`;if(row>=3)s=`🔥 ${row} seguidas`;sh.className='sheet ok';try{navigator.vibrate&&navigator.vibrate(15)}catch(e){}}
+ else{row=0;last[q.n]=0;srsAfter(q.n,false);wrong.push(q);b.classList.add('ko');bs.find(x=>x.dataset.l===q.a).classList.add('ok');t=`No es esa. La buena es la ${q.a}.`;s='Volverá en tu repaso mañana.';$('fbE').textContent='💡 '+q.e;sh.className='sheet ko'}
+ bs.forEach(x=>{if(!x.classList.contains('ok')&&!x.classList.contains('ko'))x.classList.add('dim')});
+ if(goalNow)s+=(s?' · ':'')+`🎯 ¡Objetivo diario cumplido!${goalNow==='shield'?' 🛡️ +1 protector':''}`;
+ $('fbE').classList.toggle('hide',L===q.a);$('fbT').innerHTML=t;$('fbS').textContent=s;$('fbS').classList.toggle('hide',!s);
+ $('next').textContent=idx+1<list.length?'Siguiente':'Ver resultado';sh.classList.remove('hide');
+ localStorage.setItem(LS+'qSeen',+(localStorage.getItem(LS+'qSeen')||0)+1);
+ qGuide(idx+1<list.length?'👉 Pulsa <b>«Siguiente»</b> (abajo) para pasar a la próxima pregunta.':'👉 Era la última. Pulsa <b>«Ver resultado»</b>.');save()}
+$('next').onclick=()=>{idx++;if(idx<list.length)render();else end()};
+$('quit').onclick=()=>{if(confirm('¿Seguro que quieres salir? Este test no contará para tu nota (los aciertos y fallos ya respondidos sí se guardan).'))goHome()};
+
+// ---------- final del test: celebraciones y resultado ----------
+const CONF=()=>'<div class="conf" aria-hidden="true">'+[12,26,40,55,68,82,92].map((l,i)=>`<i style="left:${l}%;background:${[getComputedStyle(document.documentElement).getPropertyValue('--acc').trim()||'#FF7A00','#1666FF','#1B7F45','#FFB15C'][i%4]};animation-delay:${(i%4)*.12}s;${i%3===0?'border-radius:50%':''}"></i>`).join('')+'</div>';
+let celeQ=[];
+function nextCele(){const c=celeQ.shift();if(!c){show('end');return}$('celeBody').innerHTML=c.html;show('cele');
+ $('celeA').onclick=c.a;const b=$('celeB');if(b)b.onclick=()=>nextCele()}
+let endCase={};
+function end(){const p=Math.round(100*ok/list.length);const lvBefore=level(xp-gained).i;
+ const prev=[...sessions].reverse().find(s=>s.t===curT);
+ const bonus=p===100&&list.length>=5?50:0;xp+=bonus;gained+=bonus;
+ sessions.push({d:new Date().toISOString(),t:curT,n:list.length,ok});
+ let legDone=false;if(mode==='ruta'&&p>=80&&!cert.has(curT)){cert.add(curT);xp+=100;gained+=100;legDone=true}
+ const nw=checkBadges(p,{n:list.length,bestRow,failMode,srsMastered});save();
+ const lv=level(xp),up=lv.i>lvBefore;
+ // demo: no se envía nada
+ // pantalla de resultado
+ $('pct').textContent=p+' %';$('det').textContent=`${ok} de ${list.length} · ${tname(curT)}`;
+ if(prev){const pp=Math.round(100*prev.ok/prev.n),d=p-pp;$('cmp').innerHTML=d>0?`<span style="color:var(--ok-tx)">📈 ¡Has mejorado ${d} puntos! La última vez, ${pp} %.</span>`:d<0?`<span style="color:var(--tec-tx)">La última vez sacaste ${pp} %. ¡La próxima lo superas!</span>`:`<span style="color:var(--tx2)">Igual que la última vez (${pp} %).</span>`}else $('cmp').innerHTML='<span style="color:var(--tx2)">Primera vez con este tema: ya tienes tu marca a batir.</span>';
+ $('msg').textContent=p>=90?'¡Espectacular, comandante! 🏆':p>=75?'¡Muy bien! ✈️':p>=50?'Vas bien, a repasar un poco 💪':'Toca repasar, ¡tú puedes! 📚';
+ $('xpGain').textContent=`+${gained} puntos`+(bonus?' (incluye +50 por test perfecto)':'')+(bestRow>=3?` · mejor racha: ${bestRow} 🔥`:'');
+ icon($('eLvIc'),lv.ic);$('eLvNm').textContent=lv.nm;$('eLvXp').textContent=lv.txt;setTimeout(()=>$('eLvBar').style.width=lv.pct+'%',60);
+ let w='';const win=(ic,html)=>`<div class="win"><div class="ic">${ic}</div><div>${html}</div></div>`;
+ if(mode==='ruta'&&!cert.has(curT))w+=win(IC.esc.cur,`Para certificar esta escala necesitas <b>${LEG_PASS} de ${LEG_N}</b>. Has sacado ${ok}. ¡Vuelve a intentarlo!`);
+ if(goalHit)w+=win(IC.racha,`<b>¡Objetivo diario cumplido!</b><br>Racha: ${streak()} día${streak()===1?'':'s'}`);
+ else if(todayCnt()<goal)w+=win(IC.racha,`Hoy llevas ${todayCnt()} de ${goal}. Te faltan <b>${goal-todayCnt()}</b> para cumplir el objetivo.`);
+ if(srsMastered)w+=win(IC.brain,`Has dominado <b>${srsMastered}</b> pregunta${srsMastered===1?'':'s'} del repaso.`);
+ nw.forEach(k=>{const b=bname(k);w+=win(IC.med[k].on,`<b>¡Nueva medalla: ${b[1]}!</b><br>${b[2]}`)});$('wins').innerHTML=w;
+ const li=curLeg();
+ if(mode==='ruta'&&legDone)endCase={t:li>=0?'✈️ Volar a la siguiente escala':'🗺️ Ver mi ruta',f:()=>li>=0?startLeg(ROUTE[li]):routeMap()};
+ else if(mode==='ruta'&&!cert.has(curT))endCase={t:'🔁 Reintentar la escala',f:()=>startLeg(curT)};
+ else if(mode==='ruta')endCase={t:'🗺️ Ver mi ruta',f:routeMap};
+ else if(wrong.length)endCase={t:'🔁 Repasar las falladas',f:()=>start(shuffle([...wrong]),true,'FAIL','libre')};
+ else endCase=null;
+ $('endMain').classList.toggle('hide',!endCase);if(endCase){$('endMain').textContent=endCase.t;$('endMain').onclick=endCase.f}
+ $('eguide').innerHTML=wrong.length?'👉 Lo que has fallado volverá mañana en tu <b>Repaso</b> 🧠.':'👉 ¡Ninguna fallada! Pulsa <b>«Volver al inicio»</b> para seguir.';
+ // celebraciones antes del resultado
+ celeQ=[];
+ if(legDone)celeQ.push({html:`${CONF()}<div class="k">Escala ${ROUTE.indexOf(curT)+1} de ${ROUTE.length}</div><div class="ttl">${tname(curT)}</div><div class="sello">CERTIFICADA</div><div class="big">${ok}/${list.length}</div><div class="plus" style="font-weight:800">+${gained} puntos</div>`+
+  (li>=0?`<div class="card unl"><span style="font-size:28px">🔓</span><div><b>Desbloqueada: ${tname(ROUTE[li])}</b><div style="color:var(--tx2);font-size:var(--t-s)">La siguiente escala de tu ruta</div></div></div><button class="btn btn-1" id="celeA">✈️ Volar a la siguiente escala</button>`:`<div class="card unl">🌐 ¡Has completado toda la ruta!</div><button class="btn btn-1" id="celeA">🗺️ Ver mi ruta</button>`)+`<button class="btn btn-2" id="celeB">Ver resultado</button>`,
+  a:()=>li>=0?startLeg(ROUTE[li]):routeMap()});
+ if(up)celeQ.push({html:`${CONF()}<div class="k">¡Ascenso!</div><div class="ic">${lv.ic}</div><div class="ttl">Has ascendido a ${lv.nm}</div><div style="color:var(--tx2)">${lv.txt}</div><button class="btn btn-1" id="celeA">Continuar</button>`,a:()=>nextCele()});
+ nextCele()}
+$('home2').onclick=goHome;
+
+// ---------- ruta ----------
+function routeMap(){const li=curLeg();
+ const leg=(t,i)=>{const done=cert.has(t),cur=i===li,lock=li>=0&&i>li;const tot=temas[t].length,dm=temas[t].filter(q=>last[q.n]===1).length;
+  return `<div class="leg ${done?'done':cur?'cur':lock?'lock':''}"><div class="ic">${done?IC.esc.done:cur?IC.esc.cur:IC.esc.lock}</div><div><div class="nm">${i+1}. ${tname(t)}</div><div class="pr">${done?`Certificada · dominas ${dm} de ${tot}`:dm?`${dm} de ${tot} dominadas`:'Aún sin empezar'}</div></div>${lock?'':`<button data-t="${t}">${done?'Repetir':'Volar'}</button>`}</div>`};
+ const vis=ROUTE.map((t,i)=>[t,i]).filter(([t,i])=>li<0||i<=li),hid=ROUTE.map((t,i)=>[t,i]).filter(([t,i])=>li>=0&&i>li);
+ $('legs').innerHTML=vis.map(([t,i])=>leg(t,i)).join('');
+ $('legsNext').innerHTML=hid.length?`<details class="next"><summary>Próximas escalas (${hid.length})</summary><div class="legs">${hid.map(([t,i])=>leg(t,i)).join('')}</div></details>`:'';
+ document.querySelectorAll('#route .leg button').forEach(b=>b.onclick=()=>startLeg(b.dataset.t));show('route');
+ setTimeout(()=>{const c=document.querySelector('.leg.cur');if(c)c.scrollIntoView({block:'center'})},80)}
+
+// ---------- progreso ----------
+function progress(){const L=level(xp);icon($('pLvIc'),L.ic);$('pLvNm').textContent=L.nm;$('pLvXp').textContent=L.txt;setTimeout(()=>$('pLvBar').style.width=L.pct+'%',60);
+ $('pStreak').textContent=streak();$('pShield').textContent=shields;$('pShieldL').textContent=shields===1?'protector':'protectores';$('pDom').textContent=dominated();$('pBdg').textContent=`${badges.size}/${BADGES.length}`;
+ $('pBadges').innerHTML=BADGES.map(b=>`<div class="bd ${badges.has(b[0])?'on':''}"><div class="ic">${badges.has(b[0])?IC.med[b[0]].on:IC.med[b[0]].off}</div><b>${b[1]}</b>${b[2]}</div>`).join('');
+ let h='';for(const t in temas){const tot=temas[t].length,dm=temas[t].filter(q=>last[q.n]===1).length,pc=Math.round(100*dm/tot);
+  h+=`<div class="tp"><div class="l"><span>${cert.has(t)?'✅ ':''}${tname(t)}</span><span>${dm}/${tot}</span></div><div class="bar"><i style="width:${pc}%"></i></div></div>`}$('pTopics').innerHTML=h;
+ const ss=[...sessions].reverse().slice(0,15);$('pSess').innerHTML=ss.length?ss.map(s=>`<div class="sess"><span>${new Date(s.d).toLocaleDateString('es-ES',{day:'numeric',month:'short'})} · ${tname(s.t)}</span><b>${Math.round(100*s.ok/s.n)} % <span style="color:var(--tx2);font-weight:400">(${s.ok}/${s.n})</span></b></div>`).join(''):'<div class="empty">Aún no has hecho ningún test.</div>';
+ show('progress')}
+
+// ---------- acceso (demo: código visible, sin servidor) ----------
+function enter(){if(localStorage.getItem(LS+'seen'))goHome();else openIntro()}
+$('codeGo').onclick=()=>{const v=$('code').value.trim().toUpperCase().replace(/\s+/g,'');
+ if(v!==String(CFG.codigo_demo).toUpperCase()){$('codeErr').textContent=`Código incorrecto. En esta demo el código es ${CFG.codigo_demo}.`;return}
+ localStorage.setItem(LS+'ok','1');$('nm').value='';show('nameScr')};
+$('nmGo').onclick=()=>{const n=$('nm').value.trim().replace(/\s+/g,' ');if(n.length<2){$('nmErr').textContent='Escribe tu nombre, por favor.';return}localStorage.setItem(LS+'name',n.slice(0,30));enter()};
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter')$('nmGo').click()});
+$('code').addEventListener('keydown',e=>{if(e.key==='Enter')$('codeGo').click()});
+if(KIT&&KIT!=='acceso')kitScreen(KIT);else if(localStorage.getItem(LS+'ok')&&localStorage.getItem(LS+'name'))enter();else show('gate');
+// ---------- kit de pantallas (solo con ?pantalla=…) ----------
+function kitScreen(p){
+ const Q=n=>D.qs.find(q=>q.n===n);
+ const leg=()=>start([13,15,11,12,14].map(Q),false,'pof','ruta');
+ const pick=L=>answer(L,[...$('opts').children].find(x=>x.dataset.l===L));
+ const all=()=>{leg();list.forEach((q,i)=>{pick(q.a);if(i<list.length-1){idx++;render()}});end()};
+ ({inicio:goHome,ruta:routeMap,progreso:progress,pregunta:leg,
+   fallo:()=>{leg();pick(['A','B','C','D'].find(l=>l!==list[0].a))},
+   acierto:()=>{leg();pick(list[0].a)},
+   temas:()=>{progress();setTimeout(()=>{document.body.style.marginTop=(-($('pTopics').closest('.card').getBoundingClientRect().top-12))+'px'},120)},
+   escala:all,nivel:()=>{all();$('celeB').click()},
+   repaso:()=>start([10,23,13].map(Q),true,'SRS','repaso')
+ }[p]||goHome)()}
+
+
+</script></body></html>
