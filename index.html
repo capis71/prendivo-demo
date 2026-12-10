@@ -106,7 +106,7 @@ dl{margin:24px 0 0}dl div{display:grid;grid-template-columns:minmax(140px,1fr) 2
 .bk input:focus-visible,.bk textarea:focus-visible,.slot:focus-visible{outline:3px solid #1666ff;outline-offset:2px}
 .bk .trap{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .slots{display:grid;gap:12px}.slots .day{font-family:var(--mono);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;margin-bottom:6px}.slots .row{display:flex;flex-wrap:wrap;gap:8px}
-.slot{font:inherit;font-weight:650;padding:8px 12px;border:1px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}.slot[aria-pressed="true"]{background:var(--ink);color:#fff}
+.slot{font:inherit;font-weight:650;padding:8px 12px;border:1px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer}.slot[aria-pressed="true"]{background:var(--ink);color:#fff}.slots .pick{margin:0 0 8px;font-weight:650}.slots .days{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:8px;margin-bottom:16px}.dchip{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);cursor:pointer;font:inherit;line-height:1.1}.dchip span{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}.dchip b{font-size:20px}.dchip[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}.dchip[aria-pressed="true"] span{color:#fff}.dchip:focus-visible{outline:3px solid #1666ff;outline-offset:2px}
 .bk button.button{cursor:pointer;font:inherit;font-weight:750}.bk button[disabled]{opacity:.6;cursor:wait}.bk-estado{margin-top:12px;font-weight:650}.bk-estado.ok{color:#0b6b3a}.bk-estado.err{color:#a3261b}
 .foot .legal a{color:var(--link)}
 @media(max-width:860px){.booking{grid-template-columns:1fr}}
@@ -232,10 +232,16 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  function pinta(h){
   if(!h.length){sinAgenda('Ahora no hay huecos libres en las próximas semanas.');return}
   var g={},orden=[];h.forEach(function(iso){var p=parts(iso),k=p.weekday+' '+p.day+' de '+p.month;if(!g[k]){g[k]=[];orden.push(k)}g[k].push([iso,p.hour+':'+p.minute])});
-  box.innerHTML='';orden.forEach(function(k){var d=document.createElement('div');d.innerHTML='<div class="day">'+k+'</div>';var r=document.createElement('div');r.className='row';
+  box.innerHTML='<p class="small pick">Elige un día</p><div class="days" role="group" aria-label="Días disponibles"></div><p class="small pick" id="bk-horas-t" hidden></p><div class="row hours" role="group" aria-labelledby="bk-horas-t"></div>';
+  var dias=box.querySelector('.days'),horas=box.querySelector('.hours'),tit=box.querySelector('#bk-horas-t');
+  function verDia(k,db){
+   dias.querySelectorAll('.dchip').forEach(function(o){o.setAttribute('aria-pressed','false')});db.setAttribute('aria-pressed','true');
+   elegido='';est.textContent='';est.className='bk-estado';tit.hidden=false;tit.textContent='Horas disponibles el '+k;horas.innerHTML='';
    g[k].forEach(function(x){var b=document.createElement('button');b.type='button';b.className='slot';b.textContent=x[1];b.setAttribute('aria-pressed','false');b.setAttribute('aria-label',k+', a las '+x[1]);
-    b.onclick=function(){box.querySelectorAll('.slot').forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');elegido=x[0];est.textContent='';est.className='bk-estado'};r.appendChild(b)});
-   d.appendChild(r);box.appendChild(d)})
+    b.onclick=function(){horas.querySelectorAll('.slot').forEach(function(o){o.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');elegido=x[0];est.textContent='';est.className='bk-estado'};horas.appendChild(b)})
+  }
+  orden.forEach(function(k,n){var p=k.split(' '),db=document.createElement('button');db.type='button';db.className='dchip';db.setAttribute('aria-pressed','false');db.setAttribute('aria-label',k);
+   db.innerHTML='<span>'+p[0].slice(0,3)+'</span><b>'+p[1]+'</b><span>'+p[3].slice(0,3)+'</span>';db.onclick=function(){verDia(k,db)};dias.appendChild(db);if(n===0)verDia(k,db)})
  }
  function carga(intento){
   if(!AGENDA){sinAgenda('La reserva en línea estará disponible en breve.');return}
@@ -245,7 +251,7 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
  if('IntersectionObserver' in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){arranca();o.disconnect()}},{rootMargin:'400px'}).observe(f)}else arranca();
  function marca(c){['nombre','escuela','correo'].forEach(function(n){var x=f[n];if(n===c){x.setAttribute('aria-invalid','true');x.setAttribute('aria-describedby','bk-estado')}else{x.removeAttribute('aria-invalid');x.removeAttribute('aria-describedby')}})}
  f.addEventListener('submit',function(ev){ev.preventDefault();var d=Object.fromEntries(new FormData(f));est.className='bk-estado err';marca('');
-  if(!elegido){est.textContent='Elige primero un día y una hora.';var b1=box.querySelector('.slot');if(b1)b1.focus();return}
+  if(!elegido){est.textContent='Elige primero un día y una hora.';var b1=box.querySelector('.hours .slot')||box.querySelector('.dchip');if(b1)b1.focus();return}
   if((d.nombre||'').trim().length<2){est.textContent='Escribe tu nombre.';marca('nombre');f.nombre.focus();return}
   if((d.escuela||'').trim().length<2){est.textContent='Escribe el nombre de tu escuela.';marca('escuela');f.escuela.focus();return}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((d.correo||'').trim())){est.textContent='Revisa el correo.';marca('correo');f.correo.focus();return}
